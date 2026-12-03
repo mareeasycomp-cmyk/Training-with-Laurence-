@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laurencia Maciel | Personal Trainer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --preto: #080B08;
+    --preto-claro: #171D17;
+    --lima: #B7F500;
+    --branco: #FFFFFF;
+    --cinza: #B8BDB8;
+}
+
+body {
+    background: var(--preto);
+    color: var(--branco);
+}
+
+/* LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    background: var(--preto);
+}
+
+.login-left {
+    width: 50%;
+    padding: 70px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(145deg, #080B08, #172217);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--lima);
+}
+
+.login-left h1 {
+    font-size: 52px;
+    line-height: 1.1;
+}
+
+.login-left h1 span {
+    color: var(--lima);
+}
+
+.login-left p {
+    margin-top: 20px;
+    color: #ddd;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.login-right {
+    width: 50%;
+    background: #fff;
+    color: var(--preto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h2 {
+    color: var(--preto);
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--preto);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #78A900;
+    box-shadow: 0 0 0 3px #B7F50033;
+}
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: var(--lima);
+    color: var(--preto);
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-button:hover {
+    background: #D0FF45;
+}
+
+.login-links {
+    text-align: center;
+    margin-top: 22px;
+    color: #666;
+}
+
+.login-links button {
+    background: none;
+    border: none;
+    color: #527900;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#message {
+    color: #527900;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* SITE PRINCIPAL */
+
+#site {
+    display: none;
+}
+
+header {
+    background: var(--preto);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    border-bottom: 1px solid #B7F50055;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--lima);
+}
+
+.hero {
+    background: linear-gradient(135deg, #080B08, #172217);
+    color: white;
+    padding: 110px 6%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.hero h1 span {
+    color: var(--lima);
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 22px auto;
+    line-height: 1.7;
+    color: #ddd;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--lima);
+    color: var(--preto);
+    padding: 15px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 6%;
+}
+
+h2 {
+    color: var(--lima);
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+section > p {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--preto-claro);
+    border: 1px solid #B7F50033;
+    padding: 28px;
+    border-radius: 14px;
+}
+
+.card h3 {
+    color: var(--lima);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.contact {
+    background: var(--preto-claro);
+    border: 1px solid #B7F50055;
+    text-align: center;
+    border-radius: 15px;
+    padding: 40px 20px;
+}
+
+.contact p {
+    color: #ccc;
+}
+
+.contact a {
+    display: inline-block;
+    background: var(--lima);
+    color: var(--preto);
+    padding: 14px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin: 10px 5px;
+    font-weight: bold;
+}
+
+footer {
+    background: #050705;
+    color: #ccc;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #B7F50055;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 27px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 750px) {
+    .login-page {
+        flex-direction: column;
+    }
+
+    .login-left,
+    .login-right {
+        width: 100%;
+    }
+
+    .login-left {
+        padding: 35px 25px;
+        min-height: 260px;
+    }
+
+    .login-left h1 {
+        font-size: 36px;
+        margin-top: 45px;
+    }
+
+    .login-right {
+        padding: 45px 25px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRIMEIRA TELA: LOGIN -->
+
+<div class="login-page" id="loginPage">
+
+    <div class="login-left">
+        <div class="logo">
+            LAURENCIA <span>MACIEL</span>
+        </div>
+
+        <div>
+            <h1>Seu corpo forte,<br>
+            <span>do seu jeito.</span></h1>
+
+            <p>
+                Personal Trainer em Patos-PB.
+                Treinamento presencial e acompanhamento
+                online para todo o Brasil.
+            </p>
+        </div>
+
+        <p>Treinamento com estratégia e dedicação.</p>
+    </div>
+
+    <div class="login-right">
+
+        <div class="login-box" id="loginBox">
+
+            <h2>Bem-vindo(a)!</h2>
+            <p class="subtitle">
+                Entre na sua conta para continuar.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label>E-mail</label>
+                    <input type="email"
+                    id="email"
+                    placeholder="Seu e-mail"
+                    required>
+                </div>
+
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password"
+                    id="password"
+                    placeholder="Sua senha"
+                    required>
+                </div>
+
+                <button class="login-button" type="submit">
+                    ENTRAR
+                </button>
+
+            </form>
+
+            <div class="login-links">
+                Não tem uma conta?
+                <button type="button" onclick="showRegister()">
+                    Criar cadastro
+                </button>
+            </div>
+
+            <div id="message"></div>
+
+        </div>
+
+        <div class="login-box" id="registerBox"
+        style="display:none">
+
+            <h2>Criar conta</h2>
+            <p class="subtitle">
+                Preencha os dados abaixo.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label>Nome</label>
+                    <input type="text"
+                    id="registerName"
+                    placeholder="Seu nome"
+                    required>
+                </div>
+
+                <div class="input-group">
+                    <label>E-mail</label>
+                    <input type="email"
+                    id="registerEmail"
+                    placeholder="Seu e-mail"
+                    required>
+                </div>
+
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password"
+                    id="registerPassword"
+                    placeholder="Crie uma senha"
+                    minlength="8"
+                    required>
+                </div>
+
+                <button class="login-button" type="submit">
+                    CRIAR CONTA
+                </button>
+
+            </form>
+
+            <div class="login-links">
+                Já tem uma conta?
+                <button type="button" onclick="showLogin()">
+                    Voltar ao login
+                </button>
+            </div>
+
+            <div id="registerMessage"></div>
+
+        </div>
+    </div>
+</div>
+
+<!-- PÁGINA PRINCIPAL -->
+
+<div id="site">
+
+<header>
+    <div class="logo">
+        LAURENCIA <span>MACIEL</span>
+    </div>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+        <a href="#" onclick="logout()">Sair</a>
+    </nav>
+</header>
+
+<div class="hero">
+
+    <h1>Seu corpo forte,<br>
+    <span>do seu jeito.</span></h1>
+
+    <p>
+        Treino presencial em Patos-PB e acompanhamento
+        online para todo o Brasil. Treinamento planejado
+        de acordo com seus objetivos.
+    </p>
+
+    <a class="btn" href="#contato">
+        QUERO COMEÇAR
+    </a>
+
+</div>
+
+<section id="sobre">
+
+    <h2>Sobre Laurencia Maciel</h2>
+
+    <p>
+        Sou Personal Trainer em Patos-PB e ofereço
+        acompanhamento presencial e online.
+        Meu objetivo é ajudar você a desenvolver
+        uma rotina de exercícios com planejamento,
+        orientação e dedicação.
+    </p>
+
+</section>
+
+<section id="servicos">
+
+    <h2>Meus Serviços</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🏋️ Presencial</h3>
+            <p>
+                Treinamento acompanhado em Patos-PB,
+                com orientação durante os exercícios.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📱 Online</h3>
+            <p>
+                Acompanhamento para treinar em casa
+                ou na academia da sua cidade.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌿 Condicionamento</h3>
+            <p>
+                Exercícios planejados para desenvolver
+                condicionamento e qualidade de vida.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💪 Treinamento de força</h3>
+            <p>
+                Treinos organizados conforme seus
+                objetivos e necessidades individuais.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contato">
+
+    <div class="contact">
+
+        <h2>Vamos conversar?</h2>
+
+        <p>
+            Entre em contato para conhecer
+            as opções de acompanhamento.
+        </p>
+
+        <a href="https://wa.me/5583999038853"
+        target="_blank" rel="noopener noreferrer">
+            WhatsApp: (83) 99903-8853
+        </a>
+
+        <a href="https://instagram.com/laurenciaqueirozpersocoach"
+        target="_blank" rel="noopener noreferrer">
+            Instagram
+        </a>
+
+        <a href="mailto:SEUEMAIL@EXEMPLO.COM">
+            E-mail
+        </a>
+
+    </div>
+
+</section>
+
+<a class="whatsapp"
+href="https://wa.me/5583999038853"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="WhatsApp">💬</a>
+
+<footer>
+    © 2026 Laurencia Maciel - Personal Trainer
+    <br>
+    Patos - PB
+    <br>
+    @laurenciaqueirozpersocoach
+</footer>
+
+</div>
+
+<script>
+
+/* TROCA ENTRE LOGIN E CADASTRO */
+
+function showRegister() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("registerBox").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("registerBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+}
+
+/* FORMULÁRIOS - INTEGRAÇÃO PENDENTE */
+
+document.getElementById("loginForm").addEventListener("submit",
+function(event) {
+    event.preventDefault();
+
+    document.getElementById("message").innerText =
+    "O login precisa ser conectado ao Supabase para funcionar de verdade.";
+});
+
+document.getElementById("registerForm").addEventListener("submit",
+function(event) {
+    event.preventDefault();
+
+    document.getElementById("registerMessage").innerText =
+    "O cadastro precisa ser conectado ao Supabase para criar uma conta real.";
+});
+
+/* SAIR */
+
+function logout() {
+    document.getElementById("site").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}
+
+</script>
+
+</body>
+</html>
