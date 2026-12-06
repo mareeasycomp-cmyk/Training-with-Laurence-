@@ -27,8 +27,6 @@ body {
     color: var(--branco);
 }
 
-/* LOGIN */
-
 .login-page {
     min-height: 100vh;
     display: flex;
@@ -95,6 +93,7 @@ body {
 .subtitle {
     color: #777;
     margin-bottom: 30px;
+    line-height: 1.5;
 }
 
 .input-group {
@@ -114,6 +113,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 9px;
     outline: none;
+    font-size: 15px;
 }
 
 .input-group input:focus {
@@ -137,10 +137,16 @@ body {
     background: #D0FF45;
 }
 
+.login-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
 .login-links {
     text-align: center;
     margin-top: 22px;
     color: #666;
+    line-height: 1.8;
 }
 
 .login-links button {
@@ -149,15 +155,23 @@ body {
     color: #527900;
     font-weight: bold;
     cursor: pointer;
+    font-size: inherit;
 }
 
-#message {
-    color: #527900;
-    font-size: 13px;
+.message {
+    font-size: 14px;
     margin-top: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-/* SITE PRINCIPAL */
+.message.success {
+    color: #527900;
+}
+
+.message.error {
+    color: #bd2525;
+}
 
 #site {
     display: none;
@@ -223,7 +237,7 @@ section {
     padding: 65px 6%;
 }
 
-h2 {
+section h2 {
     color: var(--lima);
     font-size: 32px;
     margin-bottom: 18px;
@@ -305,8 +319,6 @@ footer {
     font-size: 27px;
 }
 
-/* RESPONSIVIDADE */
-
 @media(max-width: 750px) {
     .login-page {
         flex-direction: column;
@@ -350,7 +362,7 @@ footer {
 
 <body>
 
-<!-- PRIMEIRA TELA: LOGIN -->
+<!-- LOGIN E CADASTRO -->
 
 <div class="login-page" id="loginPage">
 
@@ -375,6 +387,8 @@ footer {
 
     <div class="login-right">
 
+        <!-- LOGIN -->
+
         <div class="login-box" id="loginBox">
 
             <h2>Bem-vindo(a)!</h2>
@@ -385,22 +399,24 @@ footer {
             <form id="loginForm">
 
                 <div class="input-group">
-                    <label>E-mail</label>
+                    <label for="email">E-mail</label>
                     <input type="email"
                     id="email"
                     placeholder="Seu e-mail"
+                    autocomplete="email"
                     required>
                 </div>
 
                 <div class="input-group">
-                    <label>Senha</label>
+                    <label for="password">Senha</label>
                     <input type="password"
                     id="password"
                     placeholder="Sua senha"
+                    autocomplete="current-password"
                     required>
                 </div>
 
-                <button class="login-button" type="submit">
+                <button class="login-button" id="loginButton" type="submit">
                     ENTRAR
                 </button>
 
@@ -413,46 +429,49 @@ footer {
                 </button>
             </div>
 
-            <div id="message"></div>
-
+            <div class="message" id="message" role="status" aria-live="polite"></div>
         </div>
 
-        <div class="login-box" id="registerBox"
-        style="display:none">
+        <!-- CADASTRO -->
+
+        <div class="login-box" id="registerBox" style="display:none">
 
             <h2>Criar conta</h2>
             <p class="subtitle">
-                Preencha os dados abaixo.
+                Preencha os dados para começar.
             </p>
 
             <form id="registerForm">
 
                 <div class="input-group">
-                    <label>Nome</label>
+                    <label for="registerName">Nome</label>
                     <input type="text"
                     id="registerName"
                     placeholder="Seu nome"
+                    autocomplete="name"
                     required>
                 </div>
 
                 <div class="input-group">
-                    <label>E-mail</label>
+                    <label for="registerEmail">E-mail</label>
                     <input type="email"
                     id="registerEmail"
                     placeholder="Seu e-mail"
+                    autocomplete="email"
                     required>
                 </div>
 
                 <div class="input-group">
-                    <label>Senha</label>
+                    <label for="registerPassword">Senha</label>
                     <input type="password"
                     id="registerPassword"
-                    placeholder="Crie uma senha"
+                    placeholder="Crie uma senha (mínimo 8 caracteres)"
                     minlength="8"
+                    autocomplete="new-password"
                     required>
                 </div>
 
-                <button class="login-button" type="submit">
+                <button class="login-button" id="registerButton" type="submit">
                     CRIAR CONTA
                 </button>
 
@@ -465,9 +484,9 @@ footer {
                 </button>
             </div>
 
-            <div id="registerMessage"></div>
-
+            <div class="message" id="registerMessage" role="status" aria-live="polite"></div>
         </div>
+
     </div>
 </div>
 
@@ -475,175 +494,367 @@ footer {
 
 <div id="site">
 
-<header>
-    <div class="logo">
-        LAURENCIA <span>MACIEL</span>
-    </div>
-
-    <nav>
-        <a href="#sobre">Sobre</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#contato">Contato</a>
-        <a href="#" onclick="logout()">Sair</a>
-    </nav>
-</header>
-
-<div class="hero">
-
-    <h1>Seu corpo forte,<br>
-    <span>do seu jeito.</span></h1>
-
-    <p>
-        Treino presencial em Patos-PB e acompanhamento
-        online para todo o Brasil. Treinamento planejado
-        de acordo com seus objetivos.
-    </p>
-
-    <a class="btn" href="#contato">
-        QUERO COMEÇAR
-    </a>
-
-</div>
-
-<section id="sobre">
-
-    <h2>Sobre Laurencia Maciel</h2>
-
-    <p>
-        Sou Personal Trainer em Patos-PB e ofereço
-        acompanhamento presencial e online.
-        Meu objetivo é ajudar você a desenvolver
-        uma rotina de exercícios com planejamento,
-        orientação e dedicação.
-    </p>
-
-</section>
-
-<section id="servicos">
-
-    <h2>Meus Serviços</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>🏋️ Presencial</h3>
-            <p>
-                Treinamento acompanhado em Patos-PB,
-                com orientação durante os exercícios.
-            </p>
+    <header>
+        <div class="logo">
+            LAURENCIA <span>MACIEL</span>
         </div>
 
-        <div class="card">
-            <h3>📱 Online</h3>
-            <p>
-                Acompanhamento para treinar em casa
-                ou na academia da sua cidade.
-            </p>
-        </div>
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+            <a href="#" id="logoutButton">Sair</a>
+        </nav>
+    </header>
 
-        <div class="card">
-            <h3>🌿 Condicionamento</h3>
-            <p>
-                Exercícios planejados para desenvolver
-                condicionamento e qualidade de vida.
-            </p>
-        </div>
+    <div class="hero">
 
-        <div class="card">
-            <h3>💪 Treinamento de força</h3>
-            <p>
-                Treinos organizados conforme seus
-                objetivos e necessidades individuais.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="contato">
-
-    <div class="contact">
-
-        <h2>Vamos conversar?</h2>
+        <h1>Seu corpo forte,<br>
+        <span>do seu jeito.</span></h1>
 
         <p>
-            Entre em contato para conhecer
-            as opções de acompanhamento.
+            Treino presencial em Patos-PB e acompanhamento
+            online para todo o Brasil. Treinamento planejado
+            de acordo com seus objetivos.
         </p>
 
-        <a href="https://wa.me/5583999038853"
-        target="_blank" rel="noopener noreferrer">
-            WhatsApp: (83) 99903-8853
-        </a>
-
-        <a href="https://instagram.com/laurenciaqueirozpersocoach"
-        target="_blank" rel="noopener noreferrer">
-            Instagram
-        </a>
-
-        <a href="mailto:SEUEMAIL@EXEMPLO.COM">
-            E-mail
+        <a class="btn" href="#contato">
+            QUERO COMEÇAR
         </a>
 
     </div>
 
-</section>
+    <section id="sobre">
 
-<a class="whatsapp"
-href="https://wa.me/5583999038853"
-target="_blank"
-rel="noopener noreferrer"
-aria-label="WhatsApp">💬</a>
+        <h2>Sobre Laurencia Maciel</h2>
 
-<footer>
-    © 2026 Laurencia Maciel - Personal Trainer
-    <br>
-    Patos - PB
-    <br>
-    @laurenciaqueirozpersocoach
-</footer>
+        <p>
+            Sou Personal Trainer em Patos-PB e ofereço
+            acompanhamento presencial e online.
+            Meu objetivo é ajudar você a desenvolver
+            uma rotina de exercícios com planejamento,
+            orientação e dedicação.
+        </p>
+
+    </section>
+
+    <section id="servicos">
+
+        <h2>Meus Serviços</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🏋️ Presencial</h3>
+                <p>
+                    Treinamento acompanhado em Patos-PB,
+                    com orientação durante os exercícios.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📱 Online</h3>
+                <p>
+                    Acompanhamento para treinar em casa
+                    ou na academia da sua cidade.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌿 Condicionamento</h3>
+                <p>
+                    Exercícios planejados para desenvolver
+                    condicionamento e qualidade de vida.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💪 Treinamento de força</h3>
+                <p>
+                    Treinos organizados conforme seus
+                    objetivos e necessidades individuais.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contato">
+
+        <div class="contact">
+
+            <h2>Vamos conversar?</h2>
+
+            <p>
+                Entre em contato para conhecer
+                as opções de acompanhamento.
+            </p>
+
+            <a href="https://wa.me/5583999038853"
+            target="_blank" rel="noopener noreferrer">
+                WhatsApp: (83) 99903-8853
+            </a>
+
+            <a href="https://instagram.com/laurenciaqueirozpersocoach"
+            target="_blank" rel="noopener noreferrer">
+                Instagram
+            </a>
+
+            <a href="mailto:SEUEMAIL@EXEMPLO.COM">
+                E-mail
+            </a>
+
+        </div>
+
+    </section>
+
+    <a class="whatsapp"
+    href="https://wa.me/5583999038853"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp">💬</a>
+
+    <footer>
+        © 2026 Laurencia Maciel - Personal Trainer
+        <br>
+        Patos - PB
+        <br>
+        @laurenciaqueirozpersocoach
+    </footer>
 
 </div>
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-/* TROCA ENTRE LOGIN E CADASTRO */
+// CONFIGURAÇÃO DO SUPABASE
+
+const SUPABASE_URL = "https://iorxbogfrmivwpkghpjrx.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_5hDEXm_Zyhcm3G_PgxXtCw_EYGD3yf_";
+
+const { createClient } = supabase;
+
+const db = createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// ENDEREÇO DE RETORNO DO SITE
+
+const SITE_URL = window.location.origin + window.location.pathname;
+
+// ELEMENTOS DA PÁGINA
+
+const loginPage = document.getElementById("loginPage");
+const site = document.getElementById("site");
+
+const loginBox = document.getElementById("loginBox");
+const registerBox = document.getElementById("registerBox");
+
+const message = document.getElementById("message");
+const registerMessage = document.getElementById("registerMessage");
+
+const loginButton = document.getElementById("loginButton");
+const registerButton = document.getElementById("registerButton");
+
+// MENSAGENS
+
+function showMessage(element, text, type) {
+    element.textContent = text;
+    element.className = "message " + type;
+}
+
+function clearMessages() {
+    showMessage(message, "", "success");
+    showMessage(registerMessage, "", "success");
+}
+
+// TROCA ENTRE LOGIN E CADASTRO
 
 function showRegister() {
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("registerBox").style.display = "block";
+    clearMessages();
+    loginBox.style.display = "none";
+    registerBox.style.display = "block";
 }
 
 function showLogin() {
-    document.getElementById("registerBox").style.display = "none";
-    document.getElementById("loginBox").style.display = "block";
+    clearMessages();
+    registerBox.style.display = "none";
+    loginBox.style.display = "block";
 }
 
-/* FORMULÁRIOS - INTEGRAÇÃO PENDENTE */
+// MOSTRAR SITE APÓS AUTENTICAÇÃO
 
-document.getElementById("loginForm").addEventListener("submit",
-function(event) {
-    event.preventDefault();
-
-    document.getElementById("message").innerText =
-    "O login precisa ser conectado ao Supabase para funcionar de verdade.";
-});
-
-document.getElementById("registerForm").addEventListener("submit",
-function(event) {
-    event.preventDefault();
-
-    document.getElementById("registerMessage").innerText =
-    "O cadastro precisa ser conectado ao Supabase para criar uma conta real.";
-});
-
-/* SAIR */
-
-function logout() {
-    document.getElementById("site").style.display = "none";
-    document.getElementById("loginPage").style.display = "flex";
+function showSite() {
+    loginPage.style.display = "none";
+    site.style.display = "block";
 }
+
+function showLoginPage() {
+    site.style.display = "none";
+    loginPage.style.display = "flex";
+    showLogin();
+}
+
+// CADASTRO DE USUÁRIO
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    registerButton.disabled = true;
+    registerButton.textContent = "CRIANDO CONTA...";
+
+    showMessage(registerMessage, "Enviando cadastro...", "success");
+
+    try {
+
+        const { data, error } = await db.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: name
+                },
+                emailRedirectTo: SITE_URL
+            }
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (data.session) {
+            showSite();
+        } else {
+            showMessage(
+                registerMessage,
+                "Cadastro realizado! Confira seu e-mail e clique no link de confirmação antes de entrar.",
+                "success"
+            );
+
+            document.getElementById("registerForm").reset();
+        }
+
+    } catch (error) {
+
+        showMessage(
+            registerMessage,
+            "Não foi possível criar a conta: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        registerButton.disabled = false;
+        registerButton.textContent = "CRIAR CONTA";
+
+    }
+
+});
+
+// LOGIN DE USUÁRIO
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "ENTRANDO...";
+
+    showMessage(message, "Verificando seus dados...", "success");
+
+    try {
+
+        const { data, error } = await db.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        showSite();
+
+    } catch (error) {
+
+        showMessage(
+            message,
+            "Não foi possível entrar: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "ENTRAR";
+
+    }
+
+});
+
+// SAIR DA CONTA
+
+document.getElementById("logoutButton").addEventListener("click", async function(event) {
+
+    event.preventDefault();
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+        alert("Não foi possível sair: " + error.message);
+        return;
+    }
+
+    showLoginPage();
+
+});
+
+// OBSERVAR SESSÃO E AUTENTICAÇÃO
+
+db.auth.onAuthStateChange((event, session) => {
+
+    if (session) {
+        showSite();
+    } else {
+        showLoginPage();
+    }
+
+});
+
+// VERIFICAR SE JÁ EXISTE UMA SESSÃO
+
+async function checkSession() {
+
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+        showLoginPage();
+        return;
+    }
+
+    if (data.session) {
+        showSite();
+    } else {
+        showLoginPage();
+    }
+
+}
+
+checkSession();
 
 </script>
 
